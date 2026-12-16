@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: consultant-ai-mirzaobod
+    runtime: python
+    region: singapore
+    branch: main
+    plan: starter
+    healthCheckPath: /api/health
+    buildCommand: pip install -r backend/requirements.txt && cd frontend && npm ci && npm run build
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    disk:
+      name: consultant-ai-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: PUBLIC_BASE_URL
+        value: https://consultant-ai-sr0w.onrender.com
+      - key: BACKEND_CORS_ORIGINS
+        value: https://consultant-ai-sr0w.onrender.com
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////var/data/consultant_ai_mirzaobod.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_EMPLOYEE_EMAIL
+        sync: false
+      - key: BOOTSTRAP_EMPLOYEE_PASSWORD
+        sync: false
+      - key: AI_PROVIDER
+        value: none
+      - key: AI_MODEL
+        value: ""
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: ""

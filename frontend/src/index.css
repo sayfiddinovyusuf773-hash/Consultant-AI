@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(16, 185, 129, 0.18);
+}
+
+.dark .glass-panel {
+  background: rgba(8, 21, 43, 0.72);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-dark {
+  background: linear-gradient(135deg, rgba(4, 20, 15, 0.94), rgba(11, 31, 58, 0.9));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 32px rgba(16, 185, 129, 0.14);
+}
+
+.card-3d-surface {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.card-3d-surface:hover {
+  box-shadow: 0 24px 48px -12px rgba(5, 150, 105, 0.22);
+}
+
+.dark .card-3d-surface:hover {
+  box-shadow: 0 24px 52px -12px rgba(16, 185, 129, 0.32), 0 0 24px rgba(56, 189, 248, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-3d-surface {
+    transition: none;
+    transform: none !important;
+  }
+}
