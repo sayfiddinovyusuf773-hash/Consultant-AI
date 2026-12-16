@@ -26,14 +26,20 @@ from app.services.init_db import initialize_database
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    settings.validate_production_security()
     initialize_database()
     yield
 
+
+enable_api_docs = (not settings.is_production) and settings.DEBUG
 
 app = FastAPI(
     title=settings.APP_NAME,
     description="Dedicated AI-powered investment consulting platform exclusively for Mirzaobod District, Sirdaryo Region, Uzbekistan.",
     version="1.0.0",
+    docs_url="/docs" if enable_api_docs else None,
+    redoc_url="/redoc" if enable_api_docs else None,
+    openapi_url="/openapi.json" if enable_api_docs else None,
     lifespan=lifespan,
 )
 
@@ -84,6 +90,13 @@ if FRONTEND_INDEX_FILE.is_file():
     @app.get("/{full_path:path}", include_in_schema=False)
     def serve_frontend_spa(full_path: str):
         if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+        if not enable_api_docs and full_path in {
+            "docs",
+            "docs/oauth2-redirect",
+            "redoc",
+            "openapi.json",
+        }:
             raise HTTPException(status_code=404, detail="Not Found")
 
         dist_root = FRONTEND_DIST_DIR.resolve()
