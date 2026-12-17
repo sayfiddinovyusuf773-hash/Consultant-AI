@@ -22,9 +22,9 @@ services:
       - key: DEBUG
         value: "false"
       - key: PUBLIC_BASE_URL
-        value: https://consultant-ai-sr0w.onrender.com
+        value: https://consultant-ai-z6s7.onrender.com
       - key: BACKEND_CORS_ORIGINS
-        value: https://consultant-ai-sr0w.onrender.com
+        value: https://consultant-ai-z6s7.onrender.com
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
